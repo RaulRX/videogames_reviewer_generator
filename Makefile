@@ -33,7 +33,7 @@ kernel:
 
 check:
 	@mkdir -p "$(MPLCONFIGDIR)" "$(XDG_CACHE_HOME)"
-	@$(PYTHON) -c 'import importlib, platform; from importlib.metadata import version; importlib.import_module("google.genai"); importlib.import_module("langchain"); importlib.import_module("langchain_community"); importlib.import_module("langchain_core"); importlib.import_module("langchain_google_genai"); importlib.import_module("langchain_text_splitters"); importlib.import_module("langgraph"); importlib.import_module("pypdf"); importlib.import_module("dotenv"); packages = {"Python": platform.python_version(), "google-genai": version("google-genai"), "langchain": version("langchain"), "langchain-community": version("langchain-community"), "langchain-core": version("langchain-core"), "langchain-google-genai": version("langchain-google-genai"), "langchain-text-splitters": version("langchain-text-splitters"), "langgraph": version("langgraph"), "pypdf": version("pypdf"), "python-dotenv": version("python-dotenv"), "ipykernel": version("ipykernel")}; [print(f"{name}: {pkg_version}") for name, pkg_version in packages.items()]'
+	@$(PYTHON) -c 'import importlib, platform; from importlib.metadata import version; modules = {"google-genai": "google.genai", "pandas": "pandas", "python-dotenv": "dotenv", "groq": "groq", "IPython": "IPython", "tensorflow": "tensorflow", "transformers": "transformers", "tf-keras": "tf_keras", "accelerate": "accelerate", "bitsandbytes": "bitsandbytes", "huggingface-hub": "huggingface_hub", "sentencepiece": "sentencepiece", "ipykernel": "ipykernel"}; [importlib.import_module(module) for module in modules.values()]; print(f"Python: {platform.python_version()}"); [print(f"{name}: {version(name)}") for name in modules]'
 
 notebook:
 	@$(PYTHON) -m jupyter lab $(NOTEBOOK)
