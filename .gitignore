@@ -2,3 +2,6 @@ videogames-ve
 .env
 .cache
 .matplotlib-cache/
+docs/gemini
+docs/grok
+docs/promptEngineering
